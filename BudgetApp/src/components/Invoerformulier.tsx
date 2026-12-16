@@ -43,8 +43,8 @@ export function Invoerformulier({soort, boeking, onOpslaan, onVerwijderen, onSlu
     if (cent === null) return setFout('Vul een geldig bedrag in, bv. 49,99.')
     if (!dag) return setFout('Kies een datum.')
     onOpslaan({
-      // Tijdelijke id; in fase 3 geeft Firebase de id
-      id: boeking?.id ?? `n${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`,
+      // Een nieuwe boeking krijgt haar id bij het bewaren
+      id: boeking?.id ?? '',
       soort,
       omschrijving: omschrijving.trim(),
       bedrag: cent,

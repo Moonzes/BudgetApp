@@ -26,7 +26,7 @@ Je zet alles klaar op je computer en maakt de accounts aan. Reken op ongeveer ee
 - [x] Node.js installeren, de LTS-versie (nodejs.org)
 - [x] GitHub-account aanmaken (github.com)
 - [x] GitHub Desktop installeren en aanmelden met je GitHub-account
-- [ ] Aanmelden bij Firebase met je Google-account (console.firebase.google.com)
+- [x] Aanmelden bij Firebase met je Google-account (console.firebase.google.com)
 - [x] De link naar je Figma-ontwerp delen met Claude
 
 **Klaar als:** in VS Code het commando `node -v` een versienummer toont, en GitHub Desktop je account kent.
@@ -45,7 +45,7 @@ We maken een leeg React-project en zetten het meteen online. Zo weten we vanaf d
 
 **Wie doet wat:** Claude schrijft de bestanden; jij zet ze met GitHub Desktop online.
 
-## Fase 2 – Figma-design omzetten naar schermen
+## Fase 2 – Figma-design omzetten naar schermen ✅
 
 We bouwen de schermen uit je Figma-ontwerp, eerst met nepgegevens, nog zonder database. Zo kun je het uitzicht goedkeuren voor we verder gaan.
 
@@ -55,7 +55,7 @@ We bouwen de schermen uit je Figma-ontwerp, eerst met nepgegevens, nog zonder da
 - [x] Overzichtskaart met totaal en grafiek per periode
 - [x] Lijsten: bijschrijvingen, uitgaven per categorie en transacties per dag
 - [x] Formulier om een boeking toe te voegen, te wijzigen of te verwijderen
-- [ ] Controleren op je eigen gsm (smal) en tablet (breed)
+- [x] Controleren op je eigen gsm (smal) en tablet (breed)
 
 **Klaar als:** de online versie er op gsm en tablet uitziet zoals in Figma.
 
@@ -65,13 +65,13 @@ We bouwen de schermen uit je Figma-ontwerp, eerst met nepgegevens, nog zonder da
 
 We koppelen de app aan Firebase. Je meldt je aan met Google, en alleen jij ziet je gegevens.
 
-- [ ] Firebase-project `mijn-budget` aanmaken, zonder Google Analytics
-- [ ] Web-app registreren en de `firebaseConfig` aan Claude doorgeven
+- [x] Firebase-project `budgetapp-5ea83` aanmaken, zonder Google Analytics
+- [x] Web-app registreren en de `firebaseConfig` aan Claude doorgeven
 - [ ] Authentication → Google als aanmeldmethode inschakelen
 - [ ] `moonzes.github.io` toevoegen bij Geautoriseerde domeinen
 - [ ] Firestore-database maken in regio `europe-west1` (België)
-- [ ] Beveiligingsregels plaatsen: elke gebruiker leest en schrijft alleen zijn eigen gegevens
-- [ ] Aanmeldscherm in de app bouwen
+- [ ] Beveiligingsregels uit `firestore.rules` plaatsen: elke gebruiker leest en schrijft alleen zijn eigen gegevens
+- [x] Aanmeldscherm in de app bouwen
 
 Elke boeking wordt bewaard met: soort (inkomst of uitgave), omschrijving, bedrag, categorie, datum en tijd.
 

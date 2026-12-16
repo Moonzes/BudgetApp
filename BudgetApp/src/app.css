@@ -727,3 +727,73 @@ button:focus-visible {
 .overzicht button:focus-visible {
   outline-color: var(--accent-uitgaven);
 }
+
+/* ---------- Kop, meldingen en laden ---------- */
+
+.scherm__kop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.knop-afmelden {
+  margin-top: 6px;
+  padding: 6px 10px;
+  border: 1px solid var(--kleur-rand);
+  border-radius: var(--rond-knop);
+  background: var(--kleur-oppervlak);
+  color: var(--kleur-tekst-zacht);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.melding {
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border-radius: var(--rond-knop);
+  background: #f8e3e6;
+  color: var(--kleur-gevaar);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.laden {
+  padding: 48px 0;
+  color: var(--kleur-tekst-zacht);
+  text-align: center;
+}
+
+/* ---------- Aanmeldscherm ---------- */
+
+.aanmelden {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: var(--rand-scherm);
+}
+
+.aanmelden__kaart {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 400px;
+}
+
+.aanmelden__tekst {
+  color: var(--kleur-tekst-zacht);
+  font-size: 15px;
+  line-height: 22px;
+}
+
+.aanmelden__klein {
+  color: var(--kleur-tekst-zacht);
+  font-size: 12px;
+  text-align: center;
+}
+
+.knop-primair:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
