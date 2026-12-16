@@ -1,0 +1,729 @@
+/* ---------- Scherm ---------- */
+
+.app {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.scherm {
+  flex: 1;
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: calc(env(safe-area-inset-top) + 20px) var(--rand-scherm) 16px;
+}
+
+.scherm__titel {
+  font-size: 40px;
+  line-height: 43px;
+  font-weight: 700;
+  letter-spacing: -2px;
+  margin-bottom: 12px;
+}
+
+.scherm__inhoud {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.scherm__overzicht,
+.scherm__details {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.scherm__details {
+  gap: 10px;
+  padding-top: 4px;
+}
+
+/* Tablet: overzicht links, lijst rechts */
+@media (min-width: 768px) {
+  .scherm {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+
+  .scherm__inhoud {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+  }
+
+  .scherm__details {
+    padding-top: 0;
+  }
+}
+
+/* ---------- Periodekiezer ---------- */
+
+.periodekiezer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 3px;
+}
+
+.periodekiezer__knop {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  background: var(--kleur-oppervlak);
+  border: 1px solid var(--kleur-rand);
+  border-radius: var(--rond-knop);
+}
+
+.periodekiezer__label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  line-height: 17px;
+  font-weight: 600;
+}
+
+/* ---------- Segmenten (Jaarlijks / Maandelijks / Dagelijks) ---------- */
+
+.segmenten {
+  display: flex;
+  gap: 4px;
+  margin: 0;
+  padding: 4px;
+  border: 0;
+  background: var(--kleur-segment);
+  border-radius: var(--rond-tab);
+}
+
+.segmenten__optie {
+  flex: 1;
+  padding: 8px 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--kleur-tekst-zacht);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+}
+
+.segmenten__optie[aria-pressed="true"] {
+  background: var(--kleur-primair);
+  color: #ffffff;
+}
+
+/* ---------- Overzichtskaart ---------- */
+
+.overzicht {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 14px 16px;
+  background: var(--kleur-primair);
+  border-radius: var(--rond-kaart);
+  color: var(--kaart-tekst);
+}
+
+.overzicht__kop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.overzicht__titel {
+  font-size: 10px;
+  line-height: 14px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.overzicht__badge {
+  padding: 4px 8px;
+  border-radius: 20px;
+  background: var(--kaart-badge);
+  font-size: 10px;
+  line-height: 14px;
+  font-weight: 600;
+}
+
+.overzicht__badge--inkomst {
+  color: var(--accent-inkomsten);
+}
+
+.overzicht__badge--uitgave {
+  color: var(--accent-uitgaven);
+}
+
+.overzicht__totaal {
+  color: #ffffff;
+  font-size: 36px;
+  line-height: 41px;
+  font-weight: 700;
+  letter-spacing: -1.44px;
+  font-variant-numeric: tabular-nums;
+}
+
+.overzicht__grafiektitel {
+  padding-top: 4px;
+  font-size: 11px;
+  line-height: 15px;
+  font-weight: 600;
+}
+
+/* ---------- Staafdiagram (uitgaven) ---------- */
+
+.staafdiagram {
+  position: relative;
+  height: 79px;
+}
+
+.staafdiagram__raster span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--kaart-hulplijn);
+}
+
+.staafdiagram__raster span:nth-child(1) {
+  top: 4px;
+}
+.staafdiagram__raster span:nth-child(2) {
+  top: 29px;
+}
+.staafdiagram__raster span:nth-child(3) {
+  top: 54px;
+}
+
+.staafdiagram__kolommen {
+  position: relative;
+  display: flex;
+  height: 100%;
+}
+
+.staafdiagram__kolom {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.staafdiagram__vlak {
+  height: 54px;
+  display: flex;
+  align-items: flex-end;
+}
+
+.staafdiagram__staaf {
+  width: 32px;
+  border-radius: 3px;
+  background: var(--kaart-staaf);
+}
+
+.staafdiagram__staaf--smal {
+  width: 13px;
+}
+
+.staafdiagram__staaf.is-actief {
+  background: var(--accent-uitgaven);
+}
+
+.staafdiagram__label {
+  margin-top: 7px;
+  font-size: 10px;
+  line-height: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.staafdiagram__label.is-actief {
+  color: var(--accent-uitgaven);
+  font-weight: 700;
+}
+
+/* ---------- Weekvergelijking (inkomsten) ---------- */
+
+.weekvergelijking {
+  display: flex;
+  height: 101px;
+}
+
+.weekvergelijking__as {
+  position: relative;
+  width: 39px;
+  flex-shrink: 0;
+  font-size: 9px;
+  line-height: 14px;
+  font-weight: 500;
+}
+
+.weekvergelijking__as span {
+  position: absolute;
+  left: 0;
+  white-space: nowrap;
+}
+.weekvergelijking__as span:nth-child(1) {
+  top: 0;
+}
+.weekvergelijking__as span:nth-child(2) {
+  top: 32px;
+}
+.weekvergelijking__as span:nth-child(3) {
+  top: 67px;
+}
+
+.weekvergelijking__grafiek {
+  position: relative;
+  flex: 1;
+}
+
+.weekvergelijking__raster span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--kaart-hulplijn);
+}
+.weekvergelijking__raster span:nth-child(1) {
+  top: 3px;
+}
+.weekvergelijking__raster span:nth-child(2) {
+  top: 38px;
+}
+.weekvergelijking__raster span:nth-child(3) {
+  top: 73px;
+}
+
+.weekvergelijking__kolommen {
+  position: relative;
+  display: flex;
+  height: 100%;
+}
+
+.weekvergelijking__kolom {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.weekvergelijking__vlak {
+  height: 73px;
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.weekvergelijking__staaf {
+  width: 15px;
+  border-radius: 2px;
+}
+
+.weekvergelijking__staaf--in {
+  background: var(--accent-inkomsten);
+}
+
+.weekvergelijking__staaf--uit {
+  background: var(--accent-uitgaven);
+}
+
+.weekvergelijking__label {
+  margin-top: 8px;
+  font-size: 10px;
+  line-height: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.weekvergelijking__label.is-actief {
+  font-weight: 700;
+}
+
+.legende {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 2px;
+}
+
+.legende__item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 600;
+}
+
+/* ---------- Lijsten ---------- */
+
+.lijstkop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.lijstkop__titel {
+  font-size: 21px;
+  line-height: 25px;
+  font-weight: 700;
+  letter-spacing: -0.63px;
+}
+
+.lijstkop__ondertitel {
+  margin-top: 1px;
+  color: var(--kleur-tekst-zacht);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.lijstkop__rechts {
+  color: var(--kleur-tekst-zacht);
+  font-size: 11px;
+  line-height: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.lijst {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--kleur-oppervlak);
+  border: 1px solid var(--kleur-rand-lijst);
+  border-radius: var(--rond-lijst);
+  overflow: hidden;
+}
+
+.lijst li + li {
+  border-top: 1px solid var(--kleur-rand-lijst);
+}
+
+.lijst--leeg {
+  padding: 20px 16px;
+  color: var(--kleur-tekst-zacht);
+  font-size: 13px;
+  text-align: center;
+}
+
+.lijstrij {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 6px 10px;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.lijstrij--ruim {
+  padding: 10px;
+}
+
+button.lijstrij:active {
+  background: var(--kleur-achtergrond);
+}
+
+.lijstrij__pictogram {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--rond-pictogram);
+}
+
+.lijstrij__tekst {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.lijstrij__titel,
+.lijstrij__toelichting {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lijstrij__titel {
+  font-size: 13px;
+  line-height: 17px;
+  font-weight: 600;
+}
+
+.lijstrij__toelichting {
+  color: var(--kleur-tekst-zacht);
+  font-size: 11px;
+  line-height: 15px;
+}
+
+.lijstrij__bedrag {
+  font-size: 13px;
+  line-height: 17px;
+  font-weight: 600;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.lijstrij__bedrag--positief {
+  color: var(--kleur-positief);
+}
+
+.uitleg {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--kleur-uitleg);
+  border-radius: var(--rond-knop);
+  color: var(--kleur-positief);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+}
+
+/* ---------- Hoofdnavigatie ---------- */
+
+.hoofdnavigatie {
+  position: sticky;
+  bottom: 0;
+  background: var(--kleur-oppervlak);
+  padding: 8px var(--rand-scherm) calc(env(safe-area-inset-bottom) + 12px);
+}
+
+.hoofdnavigatie__binnen {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.knop-primair {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  padding: 11px 12px;
+  border: 0;
+  border-radius: var(--rond-knop);
+  background: var(--kleur-primair);
+  color: #ffffff;
+  font-size: 13px;
+  line-height: 22px;
+  font-weight: 600;
+}
+
+.knop-primair__plus {
+  font-size: 19px;
+  line-height: 22px;
+}
+
+.hoofdtabs {
+  display: flex;
+  gap: 10px;
+}
+
+.hoofdtabs__tab {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 4px;
+  border: 0;
+  border-radius: var(--rond-tab);
+  background: transparent;
+  color: var(--kleur-tekst-zacht);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+}
+
+.hoofdtabs__tab[aria-current="page"] {
+  background: var(--kleur-tab-actief);
+  color: var(--kleur-primair);
+  font-weight: 700;
+}
+
+/* ---------- Invoerformulier ---------- */
+
+.formulier {
+  width: 100%;
+  max-width: 520px;
+  max-height: 92dvh;
+  overflow-y: auto;
+  margin: auto auto 0;
+  padding: 20px var(--rand-scherm) calc(env(safe-area-inset-bottom) + 20px);
+  border: 0;
+  border-radius: var(--rond-kaart) var(--rond-kaart) 0 0;
+  background: var(--kleur-achtergrond);
+  color: var(--kleur-tekst);
+}
+
+.formulier::backdrop {
+  background: rgb(36 28 54 / 0.45);
+}
+
+@media (min-width: 768px) {
+  .formulier {
+    margin: auto;
+    border-radius: var(--rond-kaart);
+  }
+}
+
+.formulier form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.formulier__titel {
+  font-size: 21px;
+  line-height: 25px;
+  font-weight: 700;
+  letter-spacing: -0.63px;
+}
+
+.formulier__rij {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.formulier__fout {
+  color: var(--kleur-gevaar);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.formulier__knoppen {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.veld {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.veld__label {
+  padding: 0;
+  color: var(--kleur-tekst-zacht);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+}
+
+.veld__invoer {
+  width: 100%;
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid var(--kleur-rand);
+  border-radius: var(--rond-knop);
+  background: var(--kleur-oppervlak);
+  /* 16px voorkomt dat iPhone inzoomt bij het typen */
+  font-size: 16px;
+  line-height: 20px;
+}
+
+.veld__invoer:focus-visible {
+  outline: 2px solid var(--kleur-primair);
+  outline-offset: 1px;
+}
+
+.veld__bedrag {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.categoriekeuze {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 8px;
+}
+
+.categoriekeuze__optie {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+  border: 1px solid var(--kleur-rand);
+  border-radius: var(--rond-knop);
+  background: var(--kleur-oppervlak);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.categoriekeuze__optie .lijstrij__pictogram {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+}
+
+.categoriekeuze__optie[aria-pressed="true"] {
+  border-color: var(--kleur-primair);
+  background: var(--kleur-tab-actief);
+  box-shadow: inset 0 0 0 1px var(--kleur-primair);
+}
+
+.knop-secundair,
+.knop-tekst,
+.knop-gevaar {
+  width: 100%;
+  padding: 11px 12px;
+  border-radius: var(--rond-knop);
+  font-size: 13px;
+  line-height: 22px;
+  font-weight: 600;
+}
+
+.knop-secundair {
+  border: 1px solid var(--kleur-rand);
+  background: var(--kleur-oppervlak);
+}
+
+.knop-tekst {
+  border: 0;
+  background: transparent;
+  color: var(--kleur-gevaar);
+}
+
+.knop-gevaar {
+  border: 0;
+  background: var(--kleur-gevaar);
+  color: #ffffff;
+}
+
+/* Zichtbare focus voor wie met het toetsenbord werkt */
+button:focus-visible {
+  outline: 2px solid var(--kleur-primair);
+  outline-offset: 2px;
+}
+
+.overzicht button:focus-visible {
+  outline-color: var(--accent-uitgaven);
+}

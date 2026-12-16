@@ -4,7 +4,7 @@ Dec 16, 2026 · @Maxim
 
 ## Overzicht
 
-Mijn Budget wordt een gratis app voor gsm en tablet met drie tabbladen: Inkomsten, Maandelijkse uitgaven en Jaarlijkse uitgaven. Bovenaan staat wat er elke maand overblijft. De gegevens staan in een database, zodat elk toestel hetzelfde toont.
+Mijn Budget wordt een gratis app voor gsm en tablet met twee tabbladen: Inkomsten en Uitgaven. Je geeft elke inkomst en uitgave in met een datum. Uitgaven bekijk je per jaar, maand of dag, met een grafiek en een verdeling per categorie. De gegevens staan in een database, zodat elk toestel hetzelfde toont.
 
 | Onderdeel                    | Programma                    | Kost   |
 | ---------------------------- | ---------------------------- | ------ |
@@ -27,11 +27,11 @@ Je zet alles klaar op je computer en maakt de accounts aan. Reken op ongeveer ee
 - [x] GitHub-account aanmaken (github.com)
 - [x] GitHub Desktop installeren en aanmelden met je GitHub-account
 - [ ] Aanmelden bij Firebase met je Google-account (console.firebase.google.com)
-- [ ] De link naar je Figma-ontwerp delen met Claude
+- [x] De link naar je Figma-ontwerp delen met Claude
 
 **Klaar als:** in VS Code het commando `node -v` een versienummer toont, en GitHub Desktop je account kent.
 
-## Fase 1 – Project opzetten en online zetten
+## Fase 1 – Project opzetten en online zetten ✅
 
 We maken een leeg React-project en zetten het meteen online. Zo weten we vanaf dag 1 dat publiceren werkt.
 
@@ -39,7 +39,7 @@ We maken een leeg React-project en zetten het meteen online. Zo weten we vanaf d
 - [x] Project openen in VS Code en lokaal starten met `pnpm dev`
 - [x] Repository `BudgetApp` op GitHub aanmaken (openbaar, dat is nodig voor gratis GitHub Pages)
 - [x] Automatisch publiceren instellen met GitHub Actions
-- [ ] GitHub Pages aanzetten: Settings → Pages → Source: GitHub Actions
+- [x] GitHub Pages aanzetten: Settings → Pages → Source: GitHub Actions
 
 **Klaar als:** `moonzes.github.io/BudgetApp` een eerste testscherm toont op je gsm.
 
@@ -49,12 +49,13 @@ We maken een leeg React-project en zetten het meteen online. Zo weten we vanaf d
 
 We bouwen de schermen uit je Figma-ontwerp, eerst met nepgegevens, nog zonder database. Zo kun je het uitzicht goedkeuren voor we verder gaan.
 
-- [ ] Kleuren, lettertypes en afstanden uit Figma overnemen als vaste stijlen
-- [ ] Tabbalk met de drie tabbladen: Inkomsten, Maandelijks, Jaarlijks
-- [ ] Overzicht bovenaan: wat er per maand overblijft
-- [ ] Lijst met items per tabblad
-- [ ] Formulier om een item toe te voegen of te wijzigen
-- [ ] Controleren op gsm (smal) en tablet (breed)
+- [x] Kleuren, lettertypes en afstanden uit Figma overnemen als vaste stijlen
+- [x] Tabbalk met twee tabbladen: Inkomsten en Uitgaven
+- [x] Uitgaven per periode kiezen: Jaarlijks, Maandelijks, Dagelijks
+- [x] Overzichtskaart met totaal en grafiek per periode
+- [x] Lijsten: bijschrijvingen, uitgaven per categorie en transacties per dag
+- [x] Formulier om een boeking toe te voegen, te wijzigen of te verwijderen
+- [ ] Controleren op je eigen gsm (smal) en tablet (breed)
 
 **Klaar als:** de online versie er op gsm en tablet uitziet zoals in Figma.
 
@@ -72,7 +73,7 @@ We koppelen de app aan Firebase. Je meldt je aan met Google, en alleen jij ziet 
 - [ ] Beveiligingsregels plaatsen: elke gebruiker leest en schrijft alleen zijn eigen gegevens
 - [ ] Aanmeldscherm in de app bouwen
 
-Elk item wordt bewaard met: soort (inkomst, maand of jaar), omschrijving, bedrag, categorie en, bij jaarlijkse kosten, de maand waarin je betaalt.
+Elke boeking wordt bewaard met: soort (inkomst of uitgave), omschrijving, bedrag, categorie, datum en tijd.
 
 **Klaar als:** je kunt aanmelden op gsm en tablet, en een testitem op het ene toestel verschijnt op het andere.
 
@@ -80,14 +81,13 @@ Elk item wordt bewaard met: soort (inkomst, maand of jaar), omschrijving, bedrag
 
 De schermen gaan nu echt werken met je eigen gegevens.
 
-- [ ] Item toevoegen, wijzigen en verwijderen, met bevestiging bij verwijderen
+- [ ] Boeking toevoegen, wijzigen en verwijderen bewaren in Firebase, met bevestiging bij verwijderen
 - [ ] Bedragen in euro, met komma als decimaalteken (bv. 49,99)
-- [ ] Totaal per tabblad
-- [ ] Jaarlijkse kosten: bedrag per jaar ÷ 12 tonen, plus “te betalen over X maanden”
-- [ ] Overzicht: inkomsten − maandelijkse uitgaven − jaarlijkse uitgaven ÷ 12
-- [ ] Lijsten groeperen per categorie
+- [ ] Totalen en grafieken per jaar, maand en dag kloppen met je eigen gegevens
+- [ ] Verdeling per categorie, met percentage van het totaal
+- [ ] Bladeren naar vorige en volgende periodes
 
-**Klaar als:** je echte inkomsten en vaste kosten erin staan en het bedrag “over per maand” klopt met je eigen berekening.
+**Klaar als:** je echte inkomsten en uitgaven van een maand erin staan en de totalen kloppen met je eigen berekening.
 
 ## Fase 5 – PWA: installeren op gsm en tablet
 
@@ -118,7 +118,8 @@ We lopen alles na voor je de app elke dag gebruikt.
 
 Ideeën voor na de eerste versie. Kies er zelf uit wat je nuttig vindt.
 
-- Grafiek van je uitgaven per categorie
+- Vaste kosten die elke maand of elk jaar vanzelf terugkomen
+- Bovenaan tonen wat er elke maand overblijft
 - Herinnering een maand voor een jaarlijkse betaling
 - Eigen categorieën toevoegen en beheren
 - Extra tabblad, bijvoorbeeld voor spaardoelen

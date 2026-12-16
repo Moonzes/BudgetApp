@@ -1,7 +1,44 @@
+@import "@fontsource-variable/inter";
+
+/* Vaste stijlen uit het Figma-ontwerp */
 :root {
-  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
-  color: #1a1a1a;
-  background: #ffffff;
+  /* Kleuren */
+  --kleur-achtergrond: #f7f5ef;
+  --kleur-oppervlak: #ffffff;
+  --kleur-tekst: #241c36;
+  --kleur-tekst-zacht: #615970;
+  --kleur-primair: #2a2043;
+  --kleur-rand: #e6e0ea;
+  --kleur-rand-lijst: #ebe5eb;
+  --kleur-segment: #eee9f2;
+  --kleur-tab-actief: #ece4fb;
+  --kleur-positief: #354821;
+  --kleur-uitleg: #edf1df;
+  --kleur-gevaar: #a3263a;
+
+  /* Donkere overzichtskaart */
+  --kaart-tekst: #d4c9e3;
+  --kaart-badge: #44365d;
+  --kaart-hulplijn: #514664;
+  --kaart-staaf: #74678c;
+  --accent-inkomsten: #e2f69e;
+  --accent-uitgaven: #dcd0ff;
+
+  /* Afronding */
+  --rond-kaart: 22px;
+  --rond-lijst: 17px;
+  --rond-tab: 14px;
+  --rond-knop: 12px;
+  --rond-pictogram: 10px;
+
+  /* Afstanden */
+  --rand-scherm: 24px;
+
+  font-family: "Inter Variable", system-ui, "Segoe UI", Roboto, sans-serif;
+  color: var(--kleur-tekst);
+  background: var(--kleur-achtergrond);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
 }
 
 * {
@@ -12,10 +49,29 @@ body {
   margin: 0;
 }
 
-.test-scherm {
-  min-height: 100dvh;
-  display: grid;
-  place-content: center;
-  text-align: center;
-  padding: 24px;
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.visueel-verborgen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
