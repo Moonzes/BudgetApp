@@ -6,8 +6,9 @@ import {
   signOut,
   type User,
 } from 'firebase/auth'
+import {clearIndexedDbPersistence, terminate, waitForPendingWrites} from 'firebase/firestore'
 import {useEffect, useState} from 'react'
-import {auth} from '../firebase'
+import {auth, db} from '../firebase'
 
 /** undefined = nog aan het laden, null = niet aangemeld */
 export function useGebruiker(): User | null | undefined {
@@ -33,12 +34,26 @@ export async function aanmeldenMetGoogle() {
   }
 }
 
-export function afmelden() {
-  return signOut(auth)
+/**
+ * Eerst wachten tot alle wijzigingen bij Firebase zijn, dan afmelden en de
+ * offline kopie van je gegevens van dit toestel wissen.
+ */
+export async function afmelden() {
+  if (!navigator.onLine) {
+    throw Object.assign(new Error('offline'), {code: 'afmelden/offline'})
+  }
+  await waitForPendingWrites(db)
+  await signOut(auth)
+  await terminate(db)
+  await clearIndexedDbPersistence(db).catch(e => console.warn(e))
+  // Herladen start Firebase opnieuw op, met een lege kopie
+  window.location.reload()
 }
 
 export function foutmelding(fout: unknown): string {
   const code = (fout as {code?: string}).code ?? ''
+  if (code === 'afmelden/offline')
+    return 'Je bent offline. Afmelden kan pas als je weer verbinding hebt, zodat je wijzigingen niet verloren gaan.'
   if (code === 'auth/network-request-failed' || code === 'unavailable')
     return 'Geen internetverbinding. Probeer het opnieuw.'
   if (code === 'auth/unauthorized-domain')

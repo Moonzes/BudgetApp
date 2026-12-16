@@ -312,6 +312,21 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  min-width: 0;
+  margin: -3px 2px 0;
+  padding: 3px 0 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+}
+
+.weekvergelijking__kolom[aria-pressed="true"] {
+  background: rgb(255 255 255 / 0.08);
+}
+
+.weekvergelijking__vlak .weekvergelijking__staaf {
+  display: block;
 }
 
 .weekvergelijking__vlak {
@@ -737,15 +752,94 @@ button:focus-visible {
   gap: 12px;
 }
 
-.knop-afmelden {
-  margin-top: 6px;
-  padding: 6px 10px;
-  border: 1px solid var(--kleur-rand);
+.knop-account {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-top: 2px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--kleur-tab-actief);
+  color: var(--kleur-primair);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.melding {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.melding__sluiten {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  margin: -4px -6px -4px 0;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font-size: 20px;
+  line-height: 1;
+}
+
+.welkom {
+  margin-bottom: 12px;
+  padding: 12px 14px;
   border-radius: var(--rond-knop);
-  background: var(--kleur-oppervlak);
+  background: var(--kleur-tab-actief);
+  font-size: 13px;
+  line-height: 19px;
+}
+
+/* ---------- Accountvenster ---------- */
+
+.formulier__inhoud {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.account__email {
   color: var(--kleur-tekst-zacht);
-  font-size: 12px;
-  font-weight: 600;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.account__email strong {
+  color: var(--kleur-tekst);
+}
+
+.account__blok {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid var(--kleur-rand-lijst);
+  border-radius: var(--rond-lijst);
+  background: var(--kleur-oppervlak);
+}
+
+.account__kop {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.account__uitleg {
+  color: var(--kleur-tekst-zacht);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
 }
 
 .melding {
@@ -836,4 +930,27 @@ button:focus-visible {
 .melding--offline {
   background: var(--kleur-segment);
   color: var(--kleur-tekst);
+}
+
+/* Bedragen van de gekozen week in de inkomstengrafiek */
+.weekdetail {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--kaart-badge);
+  color: #ffffff;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.weekdetail__titel {
+  flex: 1;
+  color: var(--kaart-tekst);
+  font-weight: 600;
+}
+
+.weekdetail .legende__item {
+  font-size: 12px;
 }

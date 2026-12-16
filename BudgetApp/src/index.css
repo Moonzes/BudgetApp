@@ -34,6 +34,9 @@
   /* Afstanden */
   --rand-scherm: 24px;
 
+  /* Het ontwerp heeft geen donkere modus: altijd licht, ook als de gsm op donker staat */
+  color-scheme: light;
+
   font-family: "Inter Variable", system-ui, "Segoe UI", Roboto, sans-serif;
   color: var(--kleur-tekst);
   background: var(--kleur-achtergrond);

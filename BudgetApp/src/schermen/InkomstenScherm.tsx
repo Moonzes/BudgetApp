@@ -44,7 +44,12 @@ export function InkomstenScherm({boekingen, vandaag, onWijzig}: Props) {
           badge={aantal}
           grafiektitel="Inkomsten en uitgaven per week"
         >
-          <Weekvergelijking weken={weken} totaalUitgaven={verdeeldeSom(uitgaven, van, tot)} />
+          <Weekvergelijking
+            key={label}
+            weken={weken}
+            totaalInkomsten={som(inkomsten)}
+            totaalUitgaven={verdeeldeSom(uitgaven, van, tot)}
+          />
         </Overzichtskaart>
       </div>
 

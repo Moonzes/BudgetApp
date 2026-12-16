@@ -1,9 +1,10 @@
 import type {User} from 'firebase/auth'
 import {useEffect, useState} from 'react'
 import './app.css'
+import {Accountvenster} from './components/Accountvenster'
 import {Hoofdnavigatie} from './components/Hoofdnavigatie'
 import {Invoerformulier} from './components/Invoerformulier'
-import {afmelden, foutmelding, useGebruiker} from './data/aanmelden'
+import {foutmelding, useGebruiker} from './data/aanmelden'
 import {bewaarBoeking, nieuweId, useBoekingen, verwijderBoeking} from './data/boekingen'
 import type {Boeking, Soort} from './data/types'
 import {Aanmeldscherm} from './schermen/Aanmeldscherm'
@@ -35,13 +36,35 @@ function useOnline() {
   return online
 }
 
+function dagSleutel(d: Date) {
+  return d.toDateString()
+}
+
+/** "Vandaag" schuift mee als de app openstaat na middernacht. */
+function useVandaag() {
+  const [vandaag, setVandaag] = useState(() => new Date())
+  useEffect(() => {
+    const bijwerken = () => setVandaag(oud => (dagSleutel(oud) === dagSleutel(new Date()) ? oud : new Date()))
+    document.addEventListener('visibilitychange', bijwerken)
+    window.addEventListener('focus', bijwerken)
+    const klok = setInterval(bijwerken, 60_000)
+    return () => {
+      document.removeEventListener('visibilitychange', bijwerken)
+      window.removeEventListener('focus', bijwerken)
+      clearInterval(klok)
+    }
+  }, [])
+  return vandaag
+}
+
 function Budget({gebruiker}: {gebruiker: User}) {
   const uid = gebruiker.uid
   const {boekingen, geladen, fout: laadfout} = useBoekingen(uid)
   const [tab, setTab] = useState<Soort>('inkomst')
   const [formulier, setFormulier] = useState<Formulier | null>(null)
   const [fout, setFout] = useState('')
-  const [vandaag] = useState(() => new Date())
+  const [accountOpen, setAccountOpen] = useState(false)
+  const vandaag = useVandaag()
   const online = useOnline()
 
   // Het venster sluit meteen; Firebase bewaart op de achtergrond
@@ -65,8 +88,13 @@ function Budget({gebruiker}: {gebruiker: User}) {
       <main className="scherm">
         <div className="scherm__kop">
           <h1 className="scherm__titel">{tab === 'inkomst' ? 'Inkomsten' : 'Uitgaven'}</h1>
-          <button type="button" className="knop-afmelden" onClick={afmelden}>
-            Afmelden
+          <button
+            type="button"
+            className="knop-account"
+            aria-label="Account, back-up en afmelden"
+            onClick={() => setAccountOpen(true)}
+          >
+            {(gebruiker.displayName || gebruiker.email || '?').charAt(0).toUpperCase()}
           </button>
         </div>
         {!online && (
@@ -75,14 +103,31 @@ function Budget({gebruiker}: {gebruiker: User}) {
           </p>
         )}
         {melding && (
-          <p className="melding" role="alert">
-            {melding}
+          <div className="melding" role="alert">
+            <p>{melding}</p>
+            {fout && (
+              <button
+                type="button"
+                className="melding__sluiten"
+                aria-label="Melding sluiten"
+                onClick={() => setFout('')}
+              >
+                ×
+              </button>
+            )}
+          </div>
+        )}
+        {geladen && boekingen.length === 0 && (
+          <p className="welkom">
+            <strong>Welkom!</strong> Tik onderaan op{' '}
+            <strong>{tab === 'inkomst' ? 'Inkomsten ingeven' : 'Uitgave ingeven'}</strong> om je eerste{' '}
+            {tab === 'inkomst' ? 'inkomst' : 'uitgave'} toe te voegen.
           </p>
         )}
         {!geladen ? (
           <p className="laden">Je gegevens laden…</p>
         ) : (
-          <div className="scherm__inhoud">
+          <div className="scherm__inhoud" key={dagSleutel(vandaag)}>
             {tab === 'inkomst' ? (
               <InkomstenScherm boekingen={boekingen} vandaag={vandaag} onWijzig={wijzig} />
             ) : (
@@ -93,6 +138,10 @@ function Budget({gebruiker}: {gebruiker: User}) {
       </main>
 
       <Hoofdnavigatie tab={tab} onTab={setTab} onIngeven={() => setFormulier({soort: tab})} />
+
+      {accountOpen && (
+        <Accountvenster gebruiker={gebruiker} boekingen={boekingen} onSluiten={() => setAccountOpen(false)} />
+      )}
 
       {formulier && (
         <Invoerformulier

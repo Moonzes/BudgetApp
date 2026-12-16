@@ -90,15 +90,15 @@ De schermen gaan nu echt werken met je eigen gegevens.
 
 **Klaar als:** je echte inkomsten en uitgaven van een maand erin staan en de totalen kloppen met je eigen berekening.
 
-## Fase 5 – PWA: installeren op gsm en tablet
+## Fase 5 – PWA: installeren op gsm en tablet ✅
 
 De website wordt een app op je beginscherm, die ook offline werkt.
 
 - [x] App-icoon maken in drie formaten (180, 192 en 512 pixels)
 - [x] Manifest toevoegen: naam, kleuren, schermvullend openen
 - [x] Offline werken: gegevens lokaal bewaren en later synchroniseren
-- [ ] Installeren op iPhone/iPad: Safari → deelknop → Zet op beginscherm
-- [ ] Installeren op Android: Chrome → menu → App installeren
+- [x] Installeren op iPhone/iPad: Safari → deelknop → Zet op beginscherm
+- [x] Installeren op Android: Chrome → menu → App installeren
 
 **Klaar als:** de app vanaf het beginscherm opent zonder adresbalk, en een item dat je in vliegtuigmodus toevoegt later op je andere toestel verschijnt.
 
@@ -107,11 +107,11 @@ De website wordt een app op je beginscherm, die ook offline werkt.
 We lopen alles na voor je de app elke dag gebruikt.
 
 - [ ] Alle knoppen testen op gsm en tablet
-- [ ] Lege toestand: wat zie je zonder gegevens?
-- [ ] Foutmeldingen in duidelijk Nederlands (geen internet, opslaan mislukt)
-- [ ] Donkere modus controleren, als je ontwerp die heeft
+- [x] Lege toestand: wat zie je zonder gegevens?
+- [x] Foutmeldingen in duidelijk Nederlands (geen internet, opslaan mislukt)
+- [x] Donkere modus: niet in het ontwerp, app blijft altijd licht
 - [ ] Afmelden en opnieuw aanmelden: gegevens nog aanwezig?
-- [ ] Back-up: export van al je gegevens naar een bestand
+- [x] Back-up: export van al je gegevens naar een bestand (Excel)
 
 **Klaar als:** je een week lang de app gebruikt zonder dat er iets misloopt.
 
@@ -124,4 +124,4 @@ Ideeën voor na de eerste versie. Kies er zelf uit wat je nuttig vindt.
 - Herinnering een maand voor een jaarlijkse betaling
 - Eigen categorieën toevoegen en beheren
 - Extra tabblad, bijvoorbeeld voor spaardoelen
-- Export naar Excel
+- Back-up terugzetten vanuit een bestand
