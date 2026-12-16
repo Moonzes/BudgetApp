@@ -17,6 +17,10 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        # De app staat in de submap BudgetApp/
+        working-directory: BudgetApp
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -26,11 +30,12 @@ jobs:
         with:
           node-version: 24
           cache: pnpm
+          cache-dependency-path: BudgetApp/pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: BudgetApp/dist
 
   deploy:
     needs: build

@@ -22,10 +22,10 @@ Elke fase eindigt met een controle: pas als die lukt, gaan we naar de volgende. 
 
 Je zet alles klaar op je computer en maakt de accounts aan. Reken op ongeveer een uur.
 
-- [ ] Visual Studio Code installeren (code.visualstudio.com)
-- [ ] Node.js installeren, de LTS-versie (nodejs.org)
-- [ ] GitHub-account aanmaken (github.com)
-- [ ] GitHub Desktop installeren en aanmelden met je GitHub-account
+- [x] Visual Studio Code installeren (code.visualstudio.com)
+- [x] Node.js installeren, de LTS-versie (nodejs.org)
+- [x] GitHub-account aanmaken (github.com)
+- [x] GitHub Desktop installeren en aanmelden met je GitHub-account
 - [ ] Aanmelden bij Firebase met je Google-account (console.firebase.google.com)
 - [ ] De link naar je Figma-ontwerp delen met Claude
 
@@ -35,13 +35,13 @@ Je zet alles klaar op je computer en maakt de accounts aan. Reken op ongeveer ee
 
 We maken een leeg React-project en zetten het meteen online. Zo weten we vanaf dag 1 dat publiceren werkt.
 
-- [ ] Nieuw project maken met Vite en React
-- [ ] Project openen in VS Code en lokaal starten met `npm run dev`
-- [ ] Repository `mijn-budget` op GitHub aanmaken (openbaar, dat is nodig voor gratis GitHub Pages)
-- [ ] Automatisch publiceren instellen met GitHub Actions
+- [x] Nieuw project maken met Vite en React
+- [x] Project openen in VS Code en lokaal starten met `pnpm dev`
+- [x] Repository `BudgetApp` op GitHub aanmaken (openbaar, dat is nodig voor gratis GitHub Pages)
+- [x] Automatisch publiceren instellen met GitHub Actions
 - [ ] GitHub Pages aanzetten: Settings → Pages → Source: GitHub Actions
 
-**Klaar als:** `jouwnaam.github.io/mijn-budget` een eerste testscherm toont op je gsm.
+**Klaar als:** `moonzes.github.io/BudgetApp` een eerste testscherm toont op je gsm.
 
 **Wie doet wat:** Claude schrijft de bestanden; jij zet ze met GitHub Desktop online.
 
@@ -67,7 +67,7 @@ We koppelen de app aan Firebase. Je meldt je aan met Google, en alleen jij ziet 
 - [ ] Firebase-project `mijn-budget` aanmaken, zonder Google Analytics
 - [ ] Web-app registreren en de `firebaseConfig` aan Claude doorgeven
 - [ ] Authentication → Google als aanmeldmethode inschakelen
-- [ ] `jouwnaam.github.io` toevoegen bij Geautoriseerde domeinen
+- [ ] `moonzes.github.io` toevoegen bij Geautoriseerde domeinen
 - [ ] Firestore-database maken in regio `europe-west1` (België)
 - [ ] Beveiligingsregels plaatsen: elke gebruiker leest en schrijft alleen zijn eigen gegevens
 - [ ] Aanmeldscherm in de app bouwen

@@ -4,7 +4,7 @@ import {defineConfig} from 'vite'
 
 // https://vite.dev/config/
 export default defineConfig({
-  // De app staat op https://<gebruikersnaam>.github.io/mijn-budget/
-  base: '/mijn-budget/',
+  // De app staat op https://moonzes.github.io/BudgetApp/
+  base: '/BudgetApp/',
   plugins: [react(), babel({presets: [reactCompilerPreset()]})],
 })
