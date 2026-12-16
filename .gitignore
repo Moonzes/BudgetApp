@@ -1,0 +1,56 @@
+# Deze repository is openbaar: alles wat hier niet genegeerd wordt, kan iedereen zien.
+
+# ---------- Geheimen: nooit online zetten ----------
+.env
+.env.*
+!.env.example
+*.local
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+*.jks
+# Firebase-beheerderssleutels (service accounts) geven volledige toegang
+*serviceAccount*.json
+*service-account*.json
+*-firebase-adminsdk-*.json
+credentials.json
+secrets.json
+# Lokale instellingen van Claude Code (kunnen paden en toestemmingen bevatten)
+.claude/settings.local.json
+
+# ---------- Firebase-hulpprogramma's ----------
+.firebase/
+.firebaserc.local
+firebase-debug.log
+firebase-debug.*.log
+firestore-debug.log
+ui-debug.log
+database-debug.log
+pubsub-debug.log
+
+# ---------- Gebouwde bestanden en pakketten ----------
+node_modules/
+dist/
+dist-ssr/
+*.tsbuildinfo
+.vite/
+
+# ---------- Logbestanden ----------
+logs/
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ---------- Editor en besturingssysteem ----------
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*.suo
+.DS_Store
+Thumbs.db
+desktop.ini
