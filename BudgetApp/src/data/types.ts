@@ -13,4 +13,6 @@ export type Boeking = {
   datum: string
   /** Eigen pictogram; anders dat van de categorie. */
   pictogram?: PictogramId
+  /** Jaarlijkse uitgave: telt in de maandweergave voor 1/12 mee in elke maand van dat kalenderjaar. */
+  jaarlijks?: boolean
 }

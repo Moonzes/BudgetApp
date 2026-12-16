@@ -7,7 +7,7 @@ import {Weekvergelijking} from '../components/Weekvergelijking'
 import {categorieen} from '../data/categorieen'
 import type {Boeking} from '../data/types'
 import {formatEuro, meervoud} from '../lib/opmaak'
-import {bereik, dagKort, inPeriode, leesDatum, periodeLabel, som, vakken, verschuif} from '../lib/periode'
+import {bereik, dagKort, inPeriode, leesDatum, periodeLabel, som, vakken, verdeeldeSom, verschuif} from '../lib/periode'
 
 type Props = {boekingen: Boeking[]; vandaag: Date; onWijzig: (b: Boeking) => void}
 
@@ -18,13 +18,14 @@ export function InkomstenScherm({boekingen, vandaag, onWijzig}: Props) {
 
   const inMaand = boekingen.filter(b => inPeriode(b, van, tot))
   const inkomsten = inMaand.filter(b => b.soort === 'inkomst').sort((a, b) => b.datum.localeCompare(a.datum))
-  const uitgaven = inMaand.filter(b => b.soort === 'uitgave')
+  // Zelfde rekenwijze als Uitgaven → Maandelijks: jaarlijkse uitgaven ÷ 12
+  const uitgaven = boekingen.filter(b => b.soort === 'uitgave')
   const aantal = meervoud(inkomsten.length, 'boeking', 'boekingen')
 
   const weken = vakken('maand', anker).map(v => ({
     label: v.label,
     inkomsten: som(inkomsten.filter(b => inPeriode(b, v.van, v.tot))),
-    uitgaven: som(uitgaven.filter(b => inPeriode(b, v.van, v.tot))),
+    uitgaven: verdeeldeSom(uitgaven, v.van, v.tot),
     actief: vandaag >= v.van && vandaag < v.tot,
   }))
 
@@ -43,7 +44,7 @@ export function InkomstenScherm({boekingen, vandaag, onWijzig}: Props) {
           badge={aantal}
           grafiektitel="Inkomsten en uitgaven per week"
         >
-          <Weekvergelijking weken={weken} totaalUitgaven={som(uitgaven)} />
+          <Weekvergelijking weken={weken} totaalUitgaven={verdeeldeSom(uitgaven, van, tot)} />
         </Overzichtskaart>
       </div>
 

@@ -797,3 +797,38 @@ button:focus-visible {
   opacity: 0.6;
   cursor: default;
 }
+
+/* ---------- Vinkje (jaarlijkse uitgave) ---------- */
+
+.vinkje {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--kleur-rand);
+  border-radius: var(--rond-knop);
+  background: var(--kleur-oppervlak);
+  cursor: pointer;
+}
+
+.vinkje input {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--kleur-primair);
+}
+
+.vinkje__titel {
+  display: block;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+}
+
+.vinkje__uitleg {
+  display: block;
+  color: var(--kleur-tekst-zacht);
+  font-size: 12px;
+  line-height: 16px;
+}

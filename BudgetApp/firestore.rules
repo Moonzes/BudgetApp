@@ -10,13 +10,14 @@ service cloud.firestore {
     }
 
     function geldigeBoeking(b) {
-      return b.keys().hasOnly(['soort', 'omschrijving', 'bedrag', 'categorie', 'datum', 'pictogram'])
+      return b.keys().hasOnly(['soort', 'omschrijving', 'bedrag', 'categorie', 'datum', 'pictogram', 'jaarlijks'])
         && b.soort in ['inkomst', 'uitgave']
         && b.omschrijving is string && b.omschrijving.size() > 0 && b.omschrijving.size() <= 100
         && b.bedrag is int && b.bedrag > 0 && b.bedrag < 100000000
         && b.categorie is string && b.categorie.size() <= 30
         && b.datum is string && b.datum.matches('^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}$')
-        && (!('pictogram' in b) || b.pictogram is string);
+        && (!('pictogram' in b) || b.pictogram is string)
+        && (!('jaarlijks' in b) || (b.jaarlijks is bool && b.soort == 'uitgave'));
     }
   }
 }

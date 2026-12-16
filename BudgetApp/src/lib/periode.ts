@@ -95,6 +95,31 @@ export function tijd(datum: Date): string {
   return datum.toLocaleTimeString('nl-BE', {hour: '2-digit', minute: '2-digit'})
 }
 
+/**
+ * Hoeveel een boeking meetelt in [van, tot).
+ * Een jaarlijkse uitgave wordt verdeeld: 1/12 per maand van haar kalenderjaar,
+ * en binnen een maand naar rato van het aantal dagen (voor de weekstaven).
+ * Al het andere telt volledig op de dag zelf.
+ */
+export function aandeel(boeking: Boeking, van: Date, tot: Date): number {
+  if (!(boeking.soort === 'uitgave' && boeking.jaarlijks)) return inPeriode(boeking, van, tot) ? boeking.bedrag : 0
+
+  const jaar = leesDatum(boeking.datum).getFullYear()
+  let totaal = 0
+  for (let m = 0; m < 12; m++) {
+    const maandVan = new Date(jaar, m, 1)
+    const maandTot = new Date(jaar, m + 1, 1)
+    const start = Math.max(maandVan.getTime(), van.getTime())
+    const eind = Math.min(maandTot.getTime(), tot.getTime())
+    if (eind > start) totaal += (boeking.bedrag / 12) * ((eind - start) / (maandTot.getTime() - maandVan.getTime()))
+  }
+  return totaal
+}
+
+export function verdeeldeSom(boekingen: Boeking[], van: Date, tot: Date): number {
+  return boekingen.reduce((totaal, b) => totaal + aandeel(b, van, tot), 0)
+}
+
 export function som(boekingen: Boeking[]): number {
   return boekingen.reduce((totaal, b) => totaal + b.bedrag, 0)
 }

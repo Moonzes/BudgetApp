@@ -29,6 +29,7 @@ export function Invoerformulier({soort, boeking, onOpslaan, onVerwijderen, onSlu
   const [categorie, setCategorie] = useState<CategorieId>(boeking?.categorie ?? keuzes[0])
   const [dag, setDag] = useState(start.slice(0, 10))
   const [uur, setUur] = useState(start.slice(11, 16))
+  const [jaarlijks, setJaarlijks] = useState(boeking?.jaarlijks ?? false)
   const [fout, setFout] = useState('')
   const [zekerVerwijderen, setZekerVerwijderen] = useState(false)
 
@@ -52,6 +53,7 @@ export function Invoerformulier({soort, boeking, onOpslaan, onVerwijderen, onSlu
       datum: `${dag}T${uur || '12:00'}`,
       // Een eigen pictogram blijft alleen als de categorie niet wijzigt
       pictogram: boeking?.categorie === categorie ? boeking.pictogram : undefined,
+      jaarlijks: soort === 'uitgave' && jaarlijks ? true : undefined,
     })
   }
 
@@ -123,6 +125,18 @@ export function Invoerformulier({soort, boeking, onOpslaan, onVerwijderen, onSlu
             <input className="veld__invoer" type="time" value={uur} onChange={e => setUur(e.target.value)} />
           </label>
         </div>
+
+        {soort === 'uitgave' && (
+          <label className="vinkje">
+            <input type="checkbox" checked={jaarlijks} onChange={e => setJaarlijks(e.target.checked)} />
+            <span>
+              <span className="vinkje__titel">Jaarlijkse uitgave</span>
+              <span className="vinkje__uitleg">
+                Bv. een verzekering. Telt in de maandweergave voor 1/12 mee in elke maand van dat jaar.
+              </span>
+            </span>
+          </label>
+        )}
 
         {fout && (
           <p className="formulier__fout" role="alert">

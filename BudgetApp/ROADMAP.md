@@ -61,16 +61,16 @@ We bouwen de schermen uit je Figma-ontwerp, eerst met nepgegevens, nog zonder da
 
 **Nodig:** de link naar je Figma-bestand.
 
-## Fase 3 – Firebase: aanmelden en database
+## Fase 3 – Firebase: aanmelden en database ✅
 
 We koppelen de app aan Firebase. Je meldt je aan met Google, en alleen jij ziet je gegevens.
 
 - [x] Firebase-project `budgetapp-5ea83` aanmaken, zonder Google Analytics
 - [x] Web-app registreren en de `firebaseConfig` aan Claude doorgeven
-- [ ] Authentication → Google als aanmeldmethode inschakelen
-- [ ] `moonzes.github.io` toevoegen bij Geautoriseerde domeinen
-- [ ] Firestore-database maken in regio `europe-west1` (België)
-- [ ] Beveiligingsregels uit `firestore.rules` plaatsen: elke gebruiker leest en schrijft alleen zijn eigen gegevens
+- [x] Authentication → Google als aanmeldmethode inschakelen
+- [x] `moonzes.github.io` toevoegen bij Geautoriseerde domeinen
+- [x] Firestore-database maken in regio `europe-west1` (België)
+- [x] Beveiligingsregels uit `firestore.rules` plaatsen: elke gebruiker leest en schrijft alleen zijn eigen gegevens
 - [x] Aanmeldscherm in de app bouwen
 
 Elke boeking wordt bewaard met: soort (inkomst of uitgave), omschrijving, bedrag, categorie, datum en tijd.
@@ -81,11 +81,12 @@ Elke boeking wordt bewaard met: soort (inkomst of uitgave), omschrijving, bedrag
 
 De schermen gaan nu echt werken met je eigen gegevens.
 
-- [ ] Boeking toevoegen, wijzigen en verwijderen bewaren in Firebase, met bevestiging bij verwijderen
-- [ ] Bedragen in euro, met komma als decimaalteken (bv. 49,99)
+- [x] Boeking toevoegen, wijzigen en verwijderen bewaren in Firebase, met bevestiging bij verwijderen
+- [x] Bedragen in euro, met komma als decimaalteken (bv. 49,99)
 - [ ] Totalen en grafieken per jaar, maand en dag kloppen met je eigen gegevens
-- [ ] Verdeling per categorie, met percentage van het totaal
-- [ ] Bladeren naar vorige en volgende periodes
+- [x] Verdeling per categorie, met percentage van het totaal
+- [x] Jaarlijkse uitgaven: in de maandweergave ÷ 12 verdeeld over het kalenderjaar
+- [x] Bladeren naar vorige en volgende periodes
 
 **Klaar als:** je echte inkomsten en uitgaven van een maand erin staan en de totalen kloppen met je eigen berekening.
 
