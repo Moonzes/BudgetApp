@@ -1,6 +1,6 @@
 import {initializeApp} from 'firebase/app'
 import {getAuth} from 'firebase/auth'
-import {initializeFirestore} from 'firebase/firestore'
+import {initializeFirestore, persistentLocalCache, persistentMultipleTabManager} from 'firebase/firestore'
 
 // Deze gegevens zijn niet geheim: ze staan in elke Firebase-webapp.
 // De beveiligingsregels in firestore.rules beschermen je gegevens.
@@ -18,5 +18,10 @@ const app = initializeApp(firebaseConfig)
 export const auth = getAuth(app)
 auth.languageCode = 'nl'
 
-// Velden zonder waarde (bv. geen eigen pictogram) gewoon overslaan
-export const db = initializeFirestore(app, {ignoreUndefinedProperties: true})
+export const db = initializeFirestore(app, {
+  // Velden zonder waarde (bv. geen eigen pictogram) gewoon overslaan
+  ignoreUndefinedProperties: true,
+  // Offline werken: je gegevens blijven op het toestel bewaard, en wat je
+  // zonder internet ingeeft, wordt later vanzelf naar Firebase gestuurd.
+  localCache: persistentLocalCache({tabManager: persistentMultipleTabManager()}),
+})

@@ -94,9 +94,9 @@ De schermen gaan nu echt werken met je eigen gegevens.
 
 De website wordt een app op je beginscherm, die ook offline werkt.
 
-- [ ] App-icoon maken in drie formaten (180, 192 en 512 pixels)
-- [ ] Manifest toevoegen: naam, kleuren, schermvullend openen
-- [ ] Offline werken: gegevens lokaal bewaren en later synchroniseren
+- [x] App-icoon maken in drie formaten (180, 192 en 512 pixels)
+- [x] Manifest toevoegen: naam, kleuren, schermvullend openen
+- [x] Offline werken: gegevens lokaal bewaren en later synchroniseren
 - [ ] Installeren op iPhone/iPad: Safari → deelknop → Zet op beginscherm
 - [ ] Installeren op Android: Chrome → menu → App installeren
 

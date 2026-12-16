@@ -832,3 +832,8 @@ button:focus-visible {
   font-size: 12px;
   line-height: 16px;
 }
+
+.melding--offline {
+  background: var(--kleur-segment);
+  color: var(--kleur-tekst);
+}

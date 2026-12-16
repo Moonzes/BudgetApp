@@ -1,5 +1,5 @@
 import type {User} from 'firebase/auth'
-import {useState} from 'react'
+import {useEffect, useState} from 'react'
 import './app.css'
 import {Hoofdnavigatie} from './components/Hoofdnavigatie'
 import {Invoerformulier} from './components/Invoerformulier'
@@ -20,6 +20,21 @@ function App() {
 
 type Formulier = {soort: Soort; boeking?: Boeking}
 
+function useOnline() {
+  const [online, setOnline] = useState(() => navigator.onLine)
+  useEffect(() => {
+    const aan = () => setOnline(true)
+    const uit = () => setOnline(false)
+    window.addEventListener('online', aan)
+    window.addEventListener('offline', uit)
+    return () => {
+      window.removeEventListener('online', aan)
+      window.removeEventListener('offline', uit)
+    }
+  }, [])
+  return online
+}
+
 function Budget({gebruiker}: {gebruiker: User}) {
   const uid = gebruiker.uid
   const {boekingen, geladen, fout: laadfout} = useBoekingen(uid)
@@ -27,6 +42,7 @@ function Budget({gebruiker}: {gebruiker: User}) {
   const [formulier, setFormulier] = useState<Formulier | null>(null)
   const [fout, setFout] = useState('')
   const [vandaag] = useState(() => new Date())
+  const online = useOnline()
 
   // Het venster sluit meteen; Firebase bewaart op de achtergrond
   function bewaarOp(actie: Promise<void>) {
@@ -53,6 +69,11 @@ function Budget({gebruiker}: {gebruiker: User}) {
             Afmelden
           </button>
         </div>
+        {!online && (
+          <p className="melding melding--offline" role="status">
+            Je bent offline. Wat je ingeeft, wordt bewaard zodra je weer verbinding hebt.
+          </p>
+        )}
         {melding && (
           <p className="melding" role="alert">
             {melding}
